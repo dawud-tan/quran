@@ -1,0 +1,41 @@
+[versions]
+agp = "9.5.3"
+kotlin = "2.4.21"
+compose = "2026.11.01"
+activity = "1.13.0"
+lifecycle = "2.11.1"
+navigation = "2.10.2"
+desugar_jdk_libs = "2.1.5"
+# Versi 9999.0 hanya artefak kosong untuk Guava lengkap; tetap pakai kelas nyata dari 1.0.
+listenablefuture = "1.0"
+oboe = "1.11.2"
+uji = "1.7.0"
+
+compose-multiplatform = "1.13.0"
+serialization = "1.13.0"
+
+[libraries]
+compose-bersama-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-multiplatform" }
+compose-bersama-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
+serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs_nio", version.ref = "desugar_jdk_libs" }
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+compose-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+compose-tooling = { module = "androidx.compose.ui:ui-tooling" }
+compose-uji = { module = "androidx.compose.ui:ui-test-junit4" }
+compose-manifest-uji = { module = "androidx.compose.ui:ui-test-manifest" }
+uji-runner = { module = "androidx.test:runner", version.ref = "uji" }
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+lifecycle-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigation" }
+listenablefuture = { module = "com.google.guava:listenablefuture", version.ref = "listenablefuture" }
+oboe = { group = "com.google.oboe", name = "oboe", version.ref = "oboe" }
+
+[plugins]
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+android-application = { id = "com.android.application", version.ref = "agp" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+android-kmp = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }

@@ -1,0 +1,9 @@
+# Automatically detect text files and normalize them to LF.
+* text=auto
+
+# Always use LF for shell scripts.
+*.sh text eol=lf
+
+# Always use CRLF for Windows batch scripts.
+*.bat text eol=crlf
+*.cmd text eol=crlf

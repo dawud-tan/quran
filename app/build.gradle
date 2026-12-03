@@ -1,0 +1,124 @@
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.compose.compiler)
+}
+
+kotlin {
+    compilerOptions {
+        languageVersion = KotlinVersion.KOTLIN_2_4
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.addAll(["-Xlint:unchecked", "-Xlint:deprecation"])
+}
+
+android {
+    namespace = 'com.quran.kiblat.salat'
+    compileSdk {
+        version = release(37) {
+            it.minorApiLevel = 2
+        }
+    }
+    buildToolsVersion = '37.0.0'
+    defaultConfig {
+        externalNativeBuild {
+            cmake {
+                arguments = ["-DANDROID_STL=c++_shared"]
+            }
+        }
+        applicationId = "com.quran.kiblat.salat"
+        minSdk = 24
+        targetSdk = 37
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        versionCode = 9
+        versionName = "1.0.8"
+    }
+    ndkVersion = "30.0.16248370"
+    externalNativeBuild {
+        cmake {
+            version = "4.1.2"
+            path = "src/main/cpp/CMakeLists.txt"
+        }
+    }
+
+    // Kunci rilis TIDAK ada di repo ini. Empat properti mobile.release.* disimpan pemilik di
+    // ~/.gradle/gradle.properties. Tanpa storeFile, signingConfig-nya tidak dibuat sama sekali
+    // dan assembleRelease/bundleRelease tetap jalan, hasilnya saja yang tidak bertanda tangan
+    // (bukan gagal di validateSigningRelease). Jangan pernah mencetak nilai-nilai ini.
+    def berkasKunci = providers.gradleProperty("mobile.release.storeFile")
+    if (berkasKunci.isPresent()) {
+        signingConfigs {
+            release {
+                storeFile = file(berkasKunci.get())
+                storePassword = providers.gradleProperty("mobile.release.storePassword").orNull
+                keyAlias = providers.gradleProperty("mobile.release.keyAlias").orNull
+                keyPassword = providers.gradleProperty("mobile.release.keyPassword").orNull
+            }
+        }
+    }
+
+    buildTypes {
+        // Biarkan debug tanpa penyusutan agar APK instrumentasi dapat memakai kelas pustakanya.
+        debug {
+            applicationIdSuffix = '.debug'
+            ndk {
+                abiFilters 'arm64-v8a'
+            }
+        }
+        release {
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig = signingConfigs.findByName("release")
+            optimization {
+                enable = true
+            }
+            ndk {
+                debugSymbolLevel = 'FULL'
+            }
+        }
+    }
+    compileOptions {
+        coreLibraryDesugaringEnabled = true
+        sourceCompatibility JavaVersion.VERSION_25
+        targetCompatibility JavaVersion.VERSION_25
+    }
+    lint {
+        lintConfig = file("lint.xml")
+    }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+        // Wajib: Oboe dikirim sebagai paket prefab di dalam AAR-nya. Tanpa ini
+        // find_package(oboe REQUIRED CONFIG) di src/main/cpp/CMakeLists.txt
+        // gagal waktu konfigurasi CMake.
+        prefab = true
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType('debug')) { varian ->
+        varian.packaging.jniLibs.keepDebugSymbols.add("**/*.so")
+    }
+}
+
+dependencies {
+    implementation project(':shared')
+    coreLibraryDesugaring libs.desugar.jdk.libs
+    implementation platform(libs.compose.bom)
+    implementation libs.compose.material3
+    implementation libs.compose.preview
+    debugImplementation libs.compose.tooling
+    debugImplementation libs.compose.manifest.uji
+    androidTestImplementation platform(libs.compose.bom)
+    androidTestImplementation libs.compose.uji
+    androidTestImplementation libs.uji.runner
+    implementation libs.activity.compose
+    implementation libs.lifecycle.compose
+    implementation libs.navigation.compose
+    implementation libs.listenablefuture
+    implementation libs.oboe
+}
