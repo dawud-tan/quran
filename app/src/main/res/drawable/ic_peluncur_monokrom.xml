@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Siluet buku terbuka mengikuti gambar peluncur yang sudah ada. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FF000000" android:fillType="evenOdd"
+        android:pathData="M35.25,31.5L54,37.5L72.5,31.5L84.5,51.5L54,62.75L23.5,51.5Z
+        M37.2,34.2L54,39.8L70.8,34.2L71.3,35.1L54,40.7L36.7,35.1Z
+        M36,36.4L54,42.4L72,36.4L72.5,37.3L54,43.3L35.5,37.3Z
+        M34.8,38.6L54,45L73.2,38.6L73.7,39.5L54,45.9L34.3,39.5Z
+        M33.6,40.8L54,47.6L74.4,40.8L74.9,41.7L54,48.5L33.1,41.7Z
+        M32.4,43L54,50.2L75.6,43L76.1,43.9L54,51.1L31.9,43.9Z
+        M31.2,45.2L54,52.8L76.8,45.2L77.3,46.1L54,53.7L30.7,46.1Z
+        M30,47.4L54,55.4L78,47.4L78.5,48.3L54,56.3L29.5,48.3Z"/>
+</vector>

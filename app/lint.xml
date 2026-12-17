@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- 9999.0 adalah artefak kosong untuk Guava lengkap, bukan pengganti versi 1.0.
+         Aplikasi hanya membutuhkan ListenableFuture yang nyata. -->
+    <issue id="NewerVersionAvailable">
+        <ignore path="*/gradle/libs.versions.toml"
+            regexp=".*com.google.guava:listenablefuture.*9999.0-empty-to-avoid-conflict-with-guava.*" />
+    </issue>
+</lint>
