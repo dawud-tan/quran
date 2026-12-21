@@ -1,0 +1,233 @@
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.compose.compiler)
+}
+
+abstract class FlatDependenciesTask extends DefaultTask {
+
+    @Input
+    abstract Property<ResolutionResult> getResolutionResult()
+
+    @TaskAction
+    void printDependencies() {
+        def hasil = resolutionResult.get()
+        hasil.allDependencies.each { dependensi ->
+            if (dependensi instanceof UnresolvedDependencyResult) {
+                throw new GradleException("Gagal menyelesaikan ${dependensi.attempted}", dependensi.failure)
+            }
+        }
+        hasil
+                .allComponents
+                .collect { it.id }
+                .findAll {
+                    it instanceof ModuleComponentIdentifier
+                }
+                .unique()
+                .sort { a, b ->
+                    a.displayName <=> b.displayName
+                }
+                .each {
+                    println it.displayName
+                }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        languageVersion = KotlinVersion.KOTLIN_2_5
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.addAll(["-Xlint:unchecked", "-Xlint:deprecation"])
+}
+
+def propertiLokal = new Properties()
+providers.fileContents(rootProject.layout.projectDirectory.file("local.properties"))
+        .asText.orNull?.with { propertiLokal.load(new StringReader(it)) }
+def nilaiKunciQuranLab = { String nama ->
+    def kunci = providers.gradleProperty(nama).orNull
+    if (!(kunci ==~ /[A-Za-z0-9_.-]*/)) throw new GradleException("Format ${nama} tidak sah.")
+    return '"' + kunci + '"'
+}
+
+android {
+    namespace = 'com.quran.kiblat.salat'
+    compileSdk {
+        version = release(37) {
+            it.minorApiLevel = 2
+        }
+    }
+    buildToolsVersion = '37.0.0'
+    defaultConfig {
+        externalNativeBuild {
+            cmake {
+                arguments = ["-DANDROID_STL=c++_shared"]
+            }
+        }
+        applicationId = "com.quran.kiblat.salat"
+        buildConfigField 'String', 'KUNCI_LATIHAN', '""'
+        minSdk = 26
+        targetSdk = 37
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        versionCode = 13
+        versionName = "1.0.12"
+    }
+    ndkVersion = "30.0.16248370"
+    externalNativeBuild {
+        cmake {
+            version = "4.1.2"
+            path = "src/main/cpp/CMakeLists.txt"
+        }
+    }
+
+    // Kunci rilis TIDAK ada di repo ini. Empat properti mobile.release.* disimpan pemilik di
+    // ~/.gradle/gradle.properties. Tanpa storeFile, signingConfig-nya tidak dibuat sama sekali
+    // dan assembleRelease/bundleRelease tetap jalan, hasilnya saja yang tidak bertanda tangan
+    // (bukan gagal di validateSigningRelease). Jangan pernah mencetak nilai-nilai ini.
+    def berkasKunci = providers.gradleProperty("mobile.release.storeFile")
+    if (berkasKunci.isPresent()) {
+        signingConfigs {
+            release {
+                storeFile = file(berkasKunci.get())
+                storePassword = providers.gradleProperty("mobile.release.storePassword").orNull
+                keyAlias = providers.gradleProperty("mobile.release.keyAlias").orNull
+                keyPassword = providers.gradleProperty("mobile.release.keyPassword").orNull
+            }
+        }
+    }
+
+    buildTypes {
+        // Biarkan debug tanpa penyusutan agar APK instrumentasi dapat memakai kelas pustakanya.
+        debug {
+            buildConfigField 'String', 'KUNCI_LATIHAN', nilaiKunciQuranLab("QURANLAB_KEY")
+            applicationIdSuffix = '.debug'
+            ndk {
+                abiFilters 'arm64-v8a'
+            }
+        }
+        release {
+            buildConfigField 'String', 'KUNCI_LATIHAN', nilaiKunciQuranLab("QURANLAB_PRODUCTION_KEY")
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig = signingConfigs.findByName("release")
+            optimization {
+                enable = true
+            }
+            ndk {
+                debugSymbolLevel = 'FULL'
+            }
+        }
+    }
+    compileOptions {
+        coreLibraryDesugaringEnabled = true
+        sourceCompatibility JavaVersion.VERSION_25
+        targetCompatibility JavaVersion.VERSION_25
+    }
+    lint {
+        lintConfig = file("lint.xml")
+    }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+        // Wajib: Oboe dikirim sebagai paket prefab di dalam AAR-nya. Tanpa ini
+        // find_package(oboe REQUIRED CONFIG) di src/main/cpp/CMakeLists.txt
+        // gagal waktu konfigurasi CMake.
+        prefab = true
+    }
+}
+
+androidComponents {
+    onVariants(selector().withBuildType('debug')) { varian ->
+        varian.packaging.jniLibs.keepDebugSymbols.add("**/*.so")
+    }
+}
+
+dependencies {
+    constraints {
+        implementation(libs.androidx.fragment) {
+            because("Play services basement masih meminta Fragment 1.1.0 yang ditandai usang di Google Play.")
+        }
+        implementation libs.tajweed.former
+        implementation libs.androidx.annotation
+        implementation libs.androidx.annotation.experimental
+        implementation libs.androidx.annotation.jvm
+        implementation libs.androidx.autofill
+        implementation libs.androidx.collection
+        implementation libs.androidx.collection.jvm
+        implementation libs.androidx.collection.ktx
+        implementation libs.androidx.concurrent.futures
+        implementation(libs.androidx.core)
+        implementation(libs.androidx.core.ktx)
+        implementation libs.androidx.customview
+        implementation libs.androidx.customview.poolingcontainer
+        implementation libs.androidx.loader
+        implementation libs.androidx.navigationevent
+        implementation libs.androidx.navigationevent.android
+        implementation libs.androidx.navigationevent.compose
+        implementation libs.androidx.navigationevent.compose.android
+        implementation libs.androidx.profileinstaller
+        implementation libs.androidx.room.common
+        implementation libs.androidx.room.ktx
+        implementation libs.androidx.room.runtime
+        implementation libs.androidx.sqlite
+        implementation libs.androidx.sqlite.framework
+        implementation libs.androidx.startup.runtime
+        implementation libs.androidx.tracing
+        implementation libs.androidx.tracing.android
+        implementation libs.androidx.versionedparcelable
+        implementation libs.androidx.viewpager
+        implementation libs.androidx.window
+        implementation libs.androidx.window.core
+        implementation libs.androidx.window.core.android
+        implementation libs.androidx.work.runtime
+        implementation libs.play.services.basement
+        implementation libs.play.services.tasks
+        implementation(libs.integrity)
+        implementation libs.annotations
+        implementation libs.lifecycle.common
+        implementation libs.lifecycle.runtime
+        implementation libs.lifecycle.runtime.compose
+        implementation libs.savedstate
+        implementation libs.savedstate.compose
+        implementation libs.kotlin.stdlib.jdk7
+        implementation libs.kotlin.stdlib.jdk8
+        implementation libs.jspecify
+    }
+    implementation libs.tajweed.former
+    implementation project(':shared')
+    coreLibraryDesugaring libs.desugar.jdk.libs
+    implementation platform(libs.compose.bom)
+    implementation libs.compose.material3
+    implementation libs.compose.preview
+    debugImplementation libs.compose.tooling
+    debugImplementation libs.compose.manifest.uji
+    androidTestImplementation platform(libs.compose.bom)
+    androidTestImplementation libs.compose.uji
+    androidTestImplementation libs.uji.runner
+    implementation libs.activity.compose
+    implementation libs.lifecycle.compose
+    implementation libs.navigation.compose
+    implementation libs.listenablefuture
+    implementation libs.oboe
+}
+
+
+tasks.register('flatDebugDependencies', FlatDependenciesTask) {
+    resolutionResult.set(
+            configurations.named('debugRuntimeClasspath').map {
+                it.incoming.resolutionResult
+            }
+    )
+}
+
+tasks.register('flatReleaseDependencies', FlatDependenciesTask) {
+    resolutionResult.set(
+            configurations.named('releaseRuntimeClasspath').map {
+                it.incoming.resolutionResult
+            }
+    )
+}

@@ -1,0 +1,115 @@
+[versions]
+agp = "9.5.3"
+annotation = "1.11.0"
+annotation-experimental = "1.6.0"
+annotations = "26.1.0"
+autofill = "1.3.0"
+collection = "1.7.0"
+concurrent-futures = "1.3.0"
+core = "1.20.0"
+customview = "1.2.0"
+customview-poolingcontainer = "1.1.0"
+integrity = "1.7.0"
+jspecify = "1.0.1"
+kotlin = "2.5.0"
+compose = "2026.12.00"
+activity = "1.13.0"
+fragment = "1.9.2"
+lifecycle = "2.11.1"
+lifecycle-common = "2.11.0"
+loader = "1.2.0"
+navigation = "2.10.2"
+desugar_jdk_libs = "2.1.5"
+# Versi 9999.0 hanya artefak kosong untuk Guava lengkap; tetap pakai kelas nyata dari 1.0.
+listenablefuture = "1.0"
+navigationevent = "1.2.0"
+oboe = "1.11.2"
+play-services-basement = "18.12.1"
+play-services-tasks = "18.4.1"
+profileinstaller = "1.4.1"
+room-common = "2.8.5"
+savedstate = "1.4.0"
+sqlite = "2.7.1"
+startup-runtime = "1.2.0"
+tracing = "2.0.5"
+uji = "1.7.0"
+tajweed = "4.1.2"
+
+compose-multiplatform = "1.13.0"
+serialization = "1.13.0"
+versionedparcelable = "1.2.1"
+viewpager = "1.1.0"
+window = "1.5.1"
+work-runtime = "2.12.0"
+
+[libraries]
+androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
+androidx-annotation-experimental = { module = "androidx.annotation:annotation-experimental", version.ref = "annotation-experimental" }
+androidx-annotation-jvm = { module = "androidx.annotation:annotation-jvm", version.ref = "annotation" }
+androidx-collection = { module = "androidx.collection:collection", version.ref = "collection" }
+androidx-autofill = { module = "androidx.autofill:autofill", version.ref = "autofill" }
+androidx-collection-jvm = { module = "androidx.collection:collection-jvm", version.ref = "collection" }
+androidx-collection-ktx = { module = "androidx.collection:collection-ktx", version.ref = "collection" }
+androidx-concurrent-futures = { module = "androidx.concurrent:concurrent-futures", version.ref = "concurrent-futures" }
+androidx-core = { module = "androidx.core:core", version.ref = "core" }
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "core" }
+androidx-customview = { module = "androidx.customview:customview", version.ref = "customview" }
+androidx-customview-poolingcontainer = { module = "androidx.customview:customview-poolingcontainer", version.ref = "customview-poolingcontainer" }
+androidx-navigationevent = { module = "androidx.navigationevent:navigationevent", version.ref = "navigationevent" }
+androidx-loader = { module = "androidx.loader:loader", version.ref = "loader" }
+androidx-navigationevent-android = { module = "androidx.navigationevent:navigationevent-android", version.ref = "navigationevent" }
+androidx-navigationevent-compose = { module = "androidx.navigationevent:navigationevent-compose", version.ref = "navigationevent" }
+androidx-navigationevent-compose-android = { module = "androidx.navigationevent:navigationevent-compose-android", version.ref = "navigationevent" }
+androidx-profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "profileinstaller" }
+androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room-common" }
+androidx-room-common = { module = "androidx.room:room-common", version.ref = "room-common" }
+androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room-common" }
+androidx-sqlite-framework = { module = "androidx.sqlite:sqlite-framework", version.ref = "sqlite" }
+androidx-sqlite = { module = "androidx.sqlite:sqlite", version.ref = "sqlite" }
+androidx-tracing = { module = "androidx.tracing:tracing", version.ref = "tracing" }
+androidx-startup-runtime = { module = "androidx.startup:startup-runtime", version.ref = "startup-runtime" }
+androidx-tracing-android = { module = "androidx.tracing:tracing-android", version.ref = "tracing" }
+androidx-versionedparcelable = { module = "androidx.versionedparcelable:versionedparcelable", version.ref = "versionedparcelable" }
+androidx-viewpager = { module = "androidx.viewpager:viewpager", version.ref = "viewpager" }
+androidx-window-core = { module = "androidx.window:window-core", version.ref = "window" }
+androidx-window = { module = "androidx.window:window", version.ref = "window" }
+androidx-window-core-android = { module = "androidx.window:window-core-android", version.ref = "window" }
+androidx-work-runtime = { module = "androidx.work:work-runtime", version.ref = "work-runtime" }
+annotations = { module = "org.jetbrains:annotations", version.ref = "annotations" }
+compose-bersama-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-multiplatform" }
+compose-bersama-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
+integrity = { module = "com.google.android.play:integrity", version.ref = "integrity" }
+jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
+kotlin-stdlib-jdk7 = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk7", version.ref = "kotlin" }
+kotlin-stdlib-jdk8 = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk8", version.ref = "kotlin" }
+lifecycle-common = { module = "org.jetbrains.androidx.lifecycle:lifecycle-common", version.ref = "lifecycle-common" }
+lifecycle-runtime = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime", version.ref = "lifecycle-common" }
+lifecycle-runtime-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle-common" }
+play-services-basement = { module = "com.google.android.gms:play-services-basement", version.ref = "play-services-basement" }
+play-services-tasks = { module = "com.google.android.gms:play-services-tasks", version.ref = "play-services-tasks" }
+savedstate = { module = "org.jetbrains.androidx.savedstate:savedstate", version.ref = "savedstate" }
+savedstate-compose = { module = "org.jetbrains.androidx.savedstate:savedstate-compose", version.ref = "savedstate" }
+serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs_nio", version.ref = "desugar_jdk_libs" }
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+compose-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+compose-tooling = { module = "androidx.compose.ui:ui-tooling" }
+compose-uji = { module = "androidx.compose.ui:ui-test-junit4" }
+compose-manifest-uji = { module = "androidx.compose.ui:ui-test-manifest" }
+uji-runner = { module = "androidx.test:runner", version.ref = "uji" }
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+androidx-fragment = { module = "androidx.fragment:fragment", version.ref = "fragment" }
+lifecycle-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigation" }
+listenablefuture = { module = "com.google.guava:listenablefuture", version.ref = "listenablefuture" }
+oboe = { group = "com.google.oboe", name = "oboe", version.ref = "oboe" }
+tajweed-former = { group = "ai.quranlab", name = "tajweedformer", version.ref = "tajweed" }
+
+[plugins]
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+android-application = { id = "com.android.application", version.ref = "agp" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+android-kmp = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
